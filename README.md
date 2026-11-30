@@ -7,13 +7,26 @@ customer's environment; the only network calls are to AWS APIs.
 
 ## Get it
 
-Download **DataProtectionReview_Bundle.zip** from the [latest release](../../releases/latest). It holds everything below in one file.
+Open AWS CloudShell (the `>_` icon in the AWS Console; for an organization, sign in to the management account) and paste this one line.
+It downloads the latest release, unzips it into a new `data-protection-review` folder and starts `run.sh`:
 
-Then follow `START_HERE.txt` in the zip, or open `Deployment_Guide.html`. In short: upload the zip to AWS CloudShell, then run
+```bash
+mkdir -p data-protection-review && cd data-protection-review && curl -sSLO https://github.com/alexjslone/data-protection-review/releases/latest/download/DataProtectionReview_Bundle.zip && unzip -o DataProtectionReview_Bundle.zip && bash run.sh
+```
+
+The only thing fetched from outside AWS is that public zip. The collector itself talks only to AWS APIs.
+
+**If CloudShell cannot reach GitHub** (some networks block it), download **DataProtectionReview_Bundle.zip** from the
+[latest release](../../releases/latest) (under **Assets**, not "Source code") on your computer, upload it with Actions > Upload file, and run
 
 ```bash
 unzip -o DataProtectionReview_Bundle.zip && bash run.sh
 ```
+
+Do not use the green Code button > Download ZIP: that is the source of this repository, and it unpacks into a subfolder.
+If you did, `cd data-protection-review-main` before `bash run.sh`.
+
+Either way, `START_HERE.txt` in the zip and `Deployment_Guide.html` explain each step.
 
 `run.sh` asks a few questions, shows the plan and creates nothing until you say yes. `cleanup.sh` removes what it created.
 
